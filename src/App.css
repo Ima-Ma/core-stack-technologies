@@ -1,0 +1,85 @@
+@import "tailwindcss";
+/* --- RESET & BASE --- */
+* {
+
+  /* Smooth transitions for background color changes from the JS */
+  transition: background-color 0.8s ease-in-out; 
+}
+
+html {
+  scroll-behavior: smooth;
+  cursor: none !important; /* Hides the default cursor everywhere */
+  overflow-x: hidden;
+}
+
+/* --- CUSTOM SCROLLBAR --- */
+/* Target the entire scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* The background of the scrollbar */
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* The moving part (the thumb) */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1d4ed8;
+}
+
+/* --- CUSTOM CURSOR GLOW --- */
+/* Note: To make this work, you need a small snippet in your 
+   main App component to update the --x and --y variables.
+*/
+./* --- GLOBAL --- */
+html, body {
+  
+}
+
+/* Ensure interactive elements also hide the cursor */
+a, button, [role="button"] {
+  cursor: none !important;
+}
+
+/* --- THE NEW LINED CURSOR --- */
+.custom-cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: #001f3f; /* Dark Blue */
+  border: 1px solid rgba(59, 130, 246, 0.5); /* Light blue thin border */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+/* --- THE OUTER RING (LINING) --- */
+.cursor-glow {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid #1e3a8a; /* Dark blue "lining" */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  /* This gives it a slight "lag" feel for a more fluid AI effect */
+  transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+}
+
+/* --- HOVER EFFECT --- */
+/* Add this class via JS when hovering over buttons */
+.cursor-active {
+  width: 60px;
+  height: 60px;
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+}
